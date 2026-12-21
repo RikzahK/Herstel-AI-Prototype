@@ -1,0 +1,50 @@
+- [x] Six re-uploaded images restored (logo, four page backgrounds, compliance backdrop) and twelve review faults fixed in EN/NL; 49 tests pass, verified in the running app.
+- [x] Restore the four impact cards to their exact pre-adjustment width, height, padding, stat sizes, 16px gaps and four-column grid; login shield icon kept; verified 268px cards at 1280, 20px padding, 30px stats, equal row heights, mobile stacking, clean build and all 20 tests.
+# Roadmap
+- [x] Evaluation feature removed entirely (page, navigation, sessions, tests) in EN/NL.
+- [x] Apply only the requested bilingual legal/source wording, illustrative chart notes, landing topic removals and footer privacy clarification; amounts and statistics unchanged, automatic build and 36 tests passed, EN/NL landing and legal previews verified through recorded decisions and objection wizard.
+- [x] Correct mode-specific assurance badges, Legacy governance checklist and fairness failures, and clarify the browser-local demonstration ledger; automatic build and 36 tests passed, English and Dutch browser flows verified.
+- [x] Update only Caseworker Legacy warnings, timer/uncertainty visibility, flag labels and reconstruction notes; clarify contribution heading in both modes and make 2026 purge labels green; EN/NL browser checks, build and 29 tests pass. Existing mobile page overflow remains unchanged and also occurs with the original heading.
+- [x] Separate saved and what-if scores, correctly record abstained human decisions and letters, and gate both comparison scores until independent assessment; automatic build and 29 tests pass, EN/NL browser flows verified including decision persistence and Legacy comparison visibility.
+- [x] Restrict citizen recourse to 2026 mode; verified EN/NL Legacy warning, three read-only previews, hidden upload, unchanged 2026 callback/upload/appeal flows and preserved records across mode changes; 25 tests pass and automatic build OK.
+- [x] Compact the four impact cards and replace only the login D icon with the uploaded shield logo; verified reduced desktop dimensions, 4/2/1-column layouts, unchanged content, exact 350×350 source at 36×36, simulated login, clean build and all 20 tests.
+- [x] Replace the three landing impact cards with the requested four-card responsive overview, preserving sourced context, design objectives and all other functionality; verified desktop/tablet/mobile columns, EN/NL content, both source links, clean build and all 20 tests.
+- [x] Apply the uploaded targeted refinements: compact four-section footer without redundant branding/status strips, simplified header, 16px introduction, three impact cards and balanced two-column sourced context/design objectives; verified desktop/mobile geometry, source links, policy dialog, portal handshake, mode/language controls, clean build and all 20 tests.
+- [ ] Hide the Edit with Lovable badge on published deployments — blocked because the platform requires an editor role on a Pro plan or higher; no badge text was observed in the current preview.
+- [x] Use the confirmed existing research module code CP70070O in the footer attribution.
+- [x] Apply HERSTEL AI branding and approved introduction, remove the top information strip, and rename the displayed legacy model without changing simulation logic.
+- [x] Replace the footer with the approved four-column institutional layout, working local information links, and preserved reset action; verified desktop/current preview/tablet/mobile column geometry, all four portals, handshake, both modes, EN/NL, callback persistence and reset; automatic build and 20 tests pass. Vulnerability link provides guidance only because no reporting destination is configured.
+- [x] Verify isolated 20% emblem opacity and full-section stretched compliance backdrop at unchanged 30% opacity; desktop/mobile measurements confirm full card coverage, document watermarks remain at 30%, dialog controls work, build and 20 tests pass.
+- [x] Add the uploaded governance artwork at 30% behind the Design Rationale & Compliance Map dialog and give its requirement, DPIA and reflection cards a warm amber tint; verified painted backdrop, AA contrast, untouched Governance Lab summary, build and 20 tests.
+- [x] Add the uploaded regional map beneath auditor markers and remove only the separate header emblem; verified image loading, 22 markers, mouse/keyboard selection, both modes, EN/NL controls, desktop/mobile appearance, successful build and 20 tests.
+- [x] Swap the four portal page backgrounds for the newly supplied pictures and raise them to 48% opacity; verified image loads, stretched fit, unchanged layouts and controls.
+- [x] Add the four attached stretched page backgrounds at 40% opacity behind existing controls; verified image loads, identical measured portal layouts, mode/language switching, mobile sizing, successful build and 20 tests.
+- [x] Import the existing prototype and finish shared 30%-opacity, centered, proportionally fitted background layering without changing behavior.
+- [x] Restore all six supplied images through this project's asset service, matching document contents to their existing labels.
+- [x] Verify 20 existing tests, successful automatic builds, all four portals, all three document modals, handshake completion, mode/language switching, and call-back persistence.
+- [x] Verify final document/watermark appearance, all image loads, three click-to-preview modals, four portals, 30% opacity, unchanged 176px document boxes, desktop/mobile widths, build and 20 tests; no observed console/runtime/network errors.
+- [x] Port HCAI prototype to React (logic, views, toasts, EN/NL, footer)
+- [x] Face photos removed; dossier seals, crest, QR, OCR stamps, gauges, heatmap, security seals
+- [x] Rijksoverheid landing + simulated DigiD gateway + role cards (logo upload)
+- [x] Guided Toeslagenaffaire tour bar
+- [x] 2019 legacy vs 2026 HCAI mode switch (red alert state, proxy weights, locked overrides, stamps)
+- [x] Caseworker: presumption-of-innocence toggle, MI matrix, Awb checklist, Beschikking letter
+- [x] Citizen: document viewer/OCR modal, Bezwaar legal wizard
+- [x] Lab: NL postcode bias map, AI Act Art.14 oversight panel, SHA-256 hash-chained audit log + tamper test
+- [x] localStorage persistence
+- [x] Logo restored from upload
+- [x] Approve / Reject / Hold decisions with shared status badges
+- [x] Tour pause/resume (auto-advance)
+- [x] NL map silhouette, click-select regional breakdown
+- [x] Audit chain + GDPR Art. 32 lockout
+- [x] P0 Evaluation sandbox (sessions, tasks, SUS, demo isolation, rounds, export)
+- [x] P0 Review queue, override-rate alerts, recalibration
+- [x] P0 Uncertainty interval, abstention, advisory banner
+- [x] P1 Automation-bias safeguards
+- [x] P1 FPR parity, data fairness panel, hash-chained naming
+- [x] P1 DPIA/FRIA + Compliance map replacing examiner drawer
+- [x] P1 Citizen counterfactuals, call-back, recovery-paused notice
+- [x] P1 Side-by-side 2019/2026, presentation mode, slide exports, context panel
+- [x] P2 Contrast, a11y, terminology scrub, EN/NL parity
+- [x] Use uploaded images 2-6
+- [x] Branding placement: HERSTEL AI + tagline left of header, Dienst Toeslagen lockup beside it, lockup centred above login heading

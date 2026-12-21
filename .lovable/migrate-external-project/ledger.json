@@ -1,0 +1,65 @@
+[
+  {
+    "capability": "code",
+    "source": "uploaded TanStack HCAI prototype",
+    "outcome": "preserve",
+    "status": "preserved",
+    "next_action": "none; original code and functionality preserved with supplied replacement images"
+  },
+  {
+    "capability": "schema",
+    "source": "none; client-only simulation",
+    "outcome": "preserve",
+    "status": "not_applicable",
+    "next_action": "none"
+  },
+  {
+    "capability": "records",
+    "source": "synthetic fixtures and browser-local state",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "Synthetic fixtures preserved; new call-back state survived reload. Old browser sessions are not in ZIP"
+  },
+  {
+    "capability": "auth identities",
+    "source": "simulated DigiD/eHerkenning; no credentials",
+    "outcome": "preserve",
+    "status": "not_applicable",
+    "next_action": "none"
+  },
+  {
+    "capability": "authorization",
+    "source": "local prototype decision/evaluation gates",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "Existing decision/evaluation gate tests passed; no live auth exists in the prototype"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "six original images supplied by the user",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "none; all six images uploaded to this project's asset service and decoded successfully in the browser"
+  },
+  {
+    "capability": "external providers",
+    "source": "none except fonts/CDN and reference hyperlinks",
+    "outcome": "preserve",
+    "status": "preserved",
+    "next_action": "Verify fonts and references where safe"
+  },
+  {
+    "capability": "public endpoints/callbacks/webhooks/schedules/secrets/cutover",
+    "source": "none detected",
+    "outcome": "preserve",
+    "status": "not_applicable",
+    "next_action": "none"
+  },
+  {
+    "capability": "verification",
+    "source": "existing tests and browser interactions",
+    "outcome": "preserve",
+    "status": "verified_for_requested_scope",
+    "next_action": "none for targeted image restoration; 20 tests and automatic build passed, all images decoded, four portals and three document dialogs exercised, handshake completed, and 30% opacity/176px boxes confirmed. No console errors, JavaScript exceptions or failed responses observed. Exhaustive P0–P2 click-through was not performed"
+  }
+]

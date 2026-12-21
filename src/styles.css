@@ -1,0 +1,310 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-glow: var(--primary-glow);
+  --color-footer-background: var(--footer-background);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-accent: var(--footer-accent);
+  --color-footer-divider: var(--footer-divider);
+  --color-crown: var(--crown);
+  --color-gold: var(--gold);
+  --color-surface: var(--surface);
+  --color-digid: var(--digid);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-strong: var(--success-strong);
+  --color-warning-strong: var(--warning-strong);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-gold-strong: var(--gold-strong);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --portal-background-opacity: 0.48;
+  --document-watermark-opacity: 0.3;
+  /* Heraldic emblem decoration only; document watermarks keep the value above. */
+  --emblem-watermark-opacity: 0.2;
+  --compliance-backdrop-opacity: 0.3;
+  --compliance-card-gold: oklch(0.945 0.04 85 / 0.88);
+  --compliance-card-gold-edge: oklch(0.7 0.1 80 / 0.5);
+  --footer-background: oklch(0.25 0.047 250);
+  --footer-foreground: oklch(0.99 0 0);
+  --footer-accent: oklch(0.83 0.077 185);
+  --footer-divider: oklch(0.99 0 0 / 0.2);
+  --radius: 0.5rem;
+  --background: oklch(0.97 0.003 260);
+  --foreground: oklch(0.27 0.035 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0.035 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0.035 250);
+  --primary: oklch(0.37 0.095 253);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-deep: oklch(0.3 0.08 253);
+  --primary-soft: oklch(0.94 0.02 253);
+  --primary-glow: oklch(0.58 0.12 248);
+  --secondary: oklch(0.95 0.01 250);
+  --secondary-foreground: oklch(0.37 0.095 253);
+  --muted: oklch(0.955 0.008 250);
+  --muted-foreground: oklch(0.5 0.03 250);
+  --accent: oklch(0.46 0.12 50);
+  --accent-foreground: oklch(0.99 0 0);
+  --crown: oklch(0.83 0.17 88);
+  --gold: oklch(0.63 0.13 80);
+  --surface: oklch(0.97 0.003 260);
+  --digid: oklch(0.94 0.04 80);
+  --gold-soft: oklch(0.95 0.04 85);
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.13 85), oklch(0.58 0.12 75) 55%, oklch(0.82 0.12 88));
+  /* Darker text shades of the same hues, for small badge text (WCAG AA on the soft backgrounds). */
+  --success-strong: oklch(0.4 0.11 150);
+  --warning-strong: oklch(0.38 0.1 60);
+  --destructive-strong: oklch(0.43 0.17 27);
+  --gold-strong: oklch(0.42 0.09 80);
+  --success: oklch(0.5 0.12 150);
+  --success-soft: oklch(0.95 0.04 150);
+  --warning: oklch(0.46 0.11 60);
+  --warning-soft: oklch(0.96 0.05 80);
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-soft: oklch(0.95 0.03 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.015 250);
+  --input: oklch(0.88 0.015 250);
+  --ring: oklch(0.66 0.17 50);
+  --chart-1: oklch(0.37 0.095 253);
+  --chart-2: oklch(0.66 0.17 50);
+  --chart-3: oklch(0.5 0.12 150);
+  --chart-4: oklch(0.58 0.12 248);
+  --chart-5: oklch(0.52 0.19 27);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.27 0.035 250);
+  --sidebar-primary: oklch(0.37 0.095 253);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.94 0.02 253);
+  --sidebar-accent-foreground: oklch(0.37 0.095 253);
+  --sidebar-border: oklch(0.9 0.015 250);
+  --sidebar-ring: oklch(0.66 0.17 50);
+  --gradient-bar: linear-gradient(90deg, var(--primary), var(--primary-glow));
+  --gradient-parity: linear-gradient(90deg, var(--primary), var(--accent));
+  --shadow-card: 0 1px 2px oklch(0.37 0.095 253 / 6%), 0 2px 8px oklch(0.37 0.095 253 / 6%);
+  --shadow-card-hover: 0 8px 24px oklch(0.37 0.095 253 / 12%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Legacy 2019 punitive mode: surfaces turn into a light-red alert state. */
+.legacy {
+  --background: oklch(0.955 0.03 20);
+  --card: oklch(0.985 0.012 20);
+  --muted: oklch(0.95 0.025 20);
+  --border: oklch(0.82 0.09 22);
+  --primary-soft: oklch(0.93 0.04 20);
+}
+
+@layer base {
+  body { font-family: var(--font-sans); letter-spacing: 0; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+}
+
+@utility civic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s, transform 0.2s;
+  &:hover { box-shadow: var(--shadow-card-hover); }
+}
+@utility bg-gradient-bar { background-image: var(--gradient-bar); }
+@utility bg-gradient-parity { background-image: var(--gradient-parity); }
+@utility animate-grow { transform-origin: left; animation: grow 0.7s cubic-bezier(.2,.8,.2,1); }
+@utility animate-fade { animation: fadeUp 0.35s ease-out; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .animate-grow, .animate-fade { animation: none; } }
+
+@utility bg-gradient-gold { background-image: var(--gradient-gold); }
+
+/* Isolated decoration stays above the container background, below its content. */
+.prototype-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: var(--document-watermark-opacity);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Same box and behaviour, only fainter: applies to the heraldic emblem alone. */
+.prototype-watermark--emblem {
+  opacity: var(--emblem-watermark-opacity);
+}
+
+/* Decorative gold is not used for small text. Keep all controls in their columns. */
+.portal-page {
+  position: relative;
+  isolation: isolate;
+}
+.portal-page-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: var(--portal-background-opacity);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Design Rationale & Compliance Map: the uploaded governance artwork is stretched
+   (object-fit: fill) across the whole section at 30%. inset bled into the dialog's own p-6
+   padding makes it reach every edge behind all cards, links and controls without shifting layout. */
+.compliance-backdrop {
+  position: absolute;
+  inset: -1.5rem;
+  width: calc(100% + 3rem);
+  max-width: none;
+  height: calc(100% + 3rem);
+  z-index: -1;
+  object-fit: fill;
+  opacity: var(--compliance-backdrop-opacity);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Warm amber cards that merge with that backdrop while keeping text and citations on a light field. */
+.compliance-map .hcai-gold-card,
+.compliance-map dl > div {
+  background: var(--compliance-card-gold);
+  border: 1px solid var(--compliance-card-gold-edge);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.text-gold { color: var(--primary); }
+.institutional-footer {
+  background: var(--footer-background);
+  color: var(--footer-foreground);
+}
+.footer-heading {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--footer-accent);
+}
+.institutional-footer .footer-link {
+  color: var(--footer-foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.institutional-footer .footer-link:hover { color: var(--footer-accent); }
+.institutional-footer .footer-reset {
+  background: transparent;
+  color: var(--footer-foreground);
+  border-color: var(--footer-accent);
+}
+.institutional-footer .footer-reset:hover {
+  background: var(--footer-accent);
+  color: var(--footer-background);
+}
+svg.text-gold { color: var(--gold); }
+button, input, select, textarea { max-width: 100%; }
+section, aside, fieldset { min-width: 0; }
+@media (max-width: 700px) {
+  header img[alt^="Dienst Toeslagen"] { max-width: 180px; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,53 @@
+{
+  "dataset_sha256": "2a817f7f14ddda42b3d209f12b8f96f11d9a41da126c6e6cdc21a8cf92202d89",
+  "disclosures": [
+    "Synthetic data and synthetic historical bias: not the actual Dutch government system or its data.",
+    "Training on synthetic data demonstrates methodology, not real-world predictive validity.",
+    "2026 labels (y_true) stand in for outcomes of independent human review; real labels would be noisy and biased too.",
+    "No legal compliance, certification or production readiness is claimed."
+  ],
+  "excluded_from_2026_features": [
+    "nat_b",
+    "pc_risk"
+  ],
+  "group_labels_use": "nat_b is retained in the dataset ONLY to compute group fairness metrics on held-out data.",
+  "models": {
+    "hcai_2026": {
+      "C": 100.0,
+      "features": [
+        "sig",
+        "cle",
+        "doc",
+        "inc100"
+      ],
+      "threshold": 0.33
+    },
+    "legacy_2019": {
+      "C": 10.0,
+      "features": [
+        "sig",
+        "cle",
+        "doc",
+        "inc100",
+        "nat_b",
+        "pc_risk"
+      ],
+      "threshold": 0.33
+    }
+  },
+  "n": 20000,
+  "seed": 20260101,
+  "software": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1"
+  },
+  "split": {
+    "cal": 2000,
+    "test": 3000,
+    "train": 12000,
+    "val": 3000
+  }
+}
